@@ -18,7 +18,18 @@
     right: 0;
     bottom: 0;
     left: 0;
-    z-index: -1;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.cx-video::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(109deg,
+            rgba(10, 12, 16, 0.95) 15%,
+            rgba(10, 12, 16, 0.7) 50%,
+            rgba(10, 12, 16, 0.95) 85%);
 }
 
 video {
@@ -29,20 +40,24 @@ video {
 }
 
 body {
-    display: flex;
-    height: 100vh;
-    justify-content: center;
-    align-items: center;
-    padding: 120px 40px 40px;
+    min-height: 100vh;
+    position: relative;
+    padding: 120px 24px 36px;
 }
+
 .conteudo-servicos {
     display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: center;
-    gap: 50px;
-    width: 100%;
+    gap: clamp(24px, 5vw, 64px);
+    width: min(1100px, 100%);
+    min-height: calc(100vh - 156px);
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
 }
+
 .info {
     position: absolute;
     top: 0;
@@ -50,27 +65,36 @@ body {
     width: 100%;
     display: flex;
     align-items: center;
-    gap: 30px;
-    padding: 20px;
+    justify-content: center;
+    padding: 20px 24px;
+    text-align: center;
+    z-index: 1;
 }
+
+.info h1 {
+    max-width: 1050px;
+    color: white;
+    font-size: clamp(20px, 2.4vw, 32px);
+    line-height: 1.2;
+}
+
 .lista-servicos {
     list-style: none;
-    font-size: 21px;
-    line-height: 1.4;
+    font-size: clamp(16px, 1.6vw, 21px);
+    line-height: 1.5;
     color: white;
     text-align: center;
 }
 
 @media (max-width: 900px) {
     body {
-        height: auto;
-        min-height: 100vh;
-        padding: 140px 20px 40px;
+        padding: 140px 20px 32px;
     }
 
     .conteudo-servicos {
         flex-direction: column;
         gap: 20px;
+        min-height: 0;
     }
 
     .logo-luigi-mario {
@@ -78,6 +102,21 @@ body {
     }
 
     .lista-servicos {
-        font-size: 18px;
+        width: 100%;
+        font-size: clamp(16px, 2.2vw, 18px);
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding-top: 155px;
+    }
+
+    .info {
+        padding: 18px 16px;
+    }
+
+    .info h1 {
+        font-size: clamp(18px, 5vw, 24px);
     }
 }
